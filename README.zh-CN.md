@@ -1,3 +1,42 @@
+## 接入自定义 Muse2API 视频通道
+
+如果本机已运行 Muse2API 视频网关（OpenAI 兼容接口，默认 `http://127.0.0.1:18610`），可通过仓库自带的轻量适配器 `scripts/muse2api-gen.mjs` 把 `POPOST_GEN_CMD` 指向本地 `muse-video-2.0`，复刻视频片段时不消耗 Popost 官方云端积分，也不需要任何外部依赖。
+
+**1. 配置环境变量**（密钥只放在自己的 shell 环境里，不要写进仓库或提交）：
+
+```bash
+export MUSE2API_BASE="http://127.0.0.1:18610"   # 可省略，默认即此地址
+export MUSE2API_KEY="你的网关密钥"               # 网关需要鉴权时设置，仅以 Bearer 方式发送
+export POPOST_GEN_CMD="node /绝对路径/popost/scripts/muse2api-gen.mjs"
+```
+
+密钥仅从 `MUSE2API_KEY` 读取；适配器不会打印、保存或回传密钥。可选环境变量 `MUSE2API_POLL_MS`（轮询间隔，默认 5000 毫秒）与 `MUSE2API_TIMEOUT_MS`（等待上限，默认 30 分钟）。
+
+**2. 适配器命令格式**（遵循 `skills/popost/references/own-services.md` 的 `POPOST_GEN_CMD` 协议）：
+
+```bash
+node scripts/muse2api-gen.mjs video <request.json> <out-file>
+```
+
+`request.json` 示例：
+
+```json
+{
+  "prompt": "一只蓝色纸船顺着溪流漂过石桥，镜头贴近水面跟随纸船。",
+  "seconds": 8,
+  "aspect": "9:16",
+  "videoMode": "generate",
+  "images": ["/绝对路径/person.png"],
+  "videos": ["/绝对路径/motion.mp4"]
+}
+```
+
+字段映射：`prompt` → 提示词；`seconds` → `duration`（整数，4–30 秒）；`aspect` → `aspect_ratio`；`videoMode` → `video_mode`；本地 `images` / `videos` 自动按扩展名转为带 MIME 的 Data URI 附件。提交到 `POST /v1/videos` 后轮询 `GET /v1/videos/{id}` 直到 `completed`，再由 `GET /v1/videos/{id}/content` 下载成片写入 `<out-file>`；成功后 stdout 仅输出一行 `{"credits":0}`。失败时返回非零退出码，并在 stdout 输出 `{"error":{"code","retryable","reason"}}`、stderr 输出简短原因。
+
+**3. 先做最小验证**：设置好上述变量后运行 `popost video doctor`，然后先用 4 秒短片段试跑一次，再用于正式复刻。
+
+---
+
 ## 许辉爆款工坊定制版说明
 
 本仓库为 Xuhui69 名下的 Popost 定制版，面向「爆款图文工坊」的本地与静态部署使用：
