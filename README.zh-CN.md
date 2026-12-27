@@ -1,3 +1,13 @@
+## 许辉爆款工坊定制版说明
+
+本仓库为 Xuhui69 名下的 Popost 定制版，面向「爆款图文工坊」的本地与静态部署使用：
+
+- **开箱即用的默认模板**：独立打开画布编辑器时自动载入内置「AI 实战干货卡」3 页示例（双击改字、右侧面板调样式），不再出现「无法打开文档 / Project not found」报错；编辑内容保存在浏览器 IndexedDB。
+- **深紫品牌视觉**：顶部工具栏采用 `#7B4FE0` 深紫主色与浅底，左上角显示「许辉爆款工坊 · Popost 定制版」，网页标题同步定制；工具栏下方附可关闭的「3 步出爆款图文」快速引导条。
+- **静态部署友好**：`npm ci` 后 `npm run dev` 启动本地预览；`npm run build:editor` 产出 `packages/canvas-editor/dist/`（资源使用相对路径），可直接部署到 GitHub Pages 或 Vercel，无需后端。
+
+---
+
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://static.popost.ai/readme/brand/logo-horizontal-dark-0f45507673d3.svg"><img src="https://static.popost.ai/readme/brand/logo-horizontal-light-1d5f84bd6682.svg" alt="Popost" width="210"></picture></p>
 
 <h1 align="center">复刻一切社媒爆款视频和图文</h1>
