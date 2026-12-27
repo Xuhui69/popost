@@ -39,6 +39,12 @@ const VIDEO_MIME = {
   '.m4v': 'video/x-m4v',
   '.avi': 'video/x-msvideo',
 };
+const AUDIO_MIME = {
+  '.mp3': 'audio/mpeg',
+  '.wav': 'audio/wav',
+  '.m4a': 'audio/mp4',
+  '.ogg': 'audio/ogg',
+};
 
 const base = (process.env.MUSE2API_BASE || DEFAULT_BASE).replace(/\/+$/, '');
 const key = process.env.MUSE2API_KEY || '';
@@ -65,7 +71,8 @@ function toDataUri(value, kind) {
   const ref = value.trim();
   if (ref.startsWith('data:')) return ref;
   if (/^https?:\/\//i.test(ref)) return ref;
-  const mime = (kind === 'image' ? IMAGE_MIME : VIDEO_MIME)[extname(ref).toLowerCase()];
+  const mimeMap = kind === 'image' ? IMAGE_MIME : (kind === 'audio' ? AUDIO_MIME : VIDEO_MIME);
+  const mime = mimeMap[extname(ref).toLowerCase()];
   if (!mime) fail(`Unsupported ${kind} reference: ${basename(ref)}`, 'INVALID_REQUEST');
   let bytes;
   try {
@@ -139,8 +146,10 @@ async function main() {
 
   const images = collectRefs(request.images, 'image');
   const videos = collectRefs(request.videos, 'video');
+  const audios = collectRefs(request.audios, 'audio');
   if (images.length) body.images = images;
   if (videos.length) body.videos = videos;
+  if (audios.length) body.audios = audios;
   // Popost can send frames instead of references; pass them as images when no reference list was given.
   if (!images.length && !videos.length) {
     const frames = [request.firstFrame, request.lastFrame].map((f) => toDataUri(f, 'image')).filter(Boolean);
