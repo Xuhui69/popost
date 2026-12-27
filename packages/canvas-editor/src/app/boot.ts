@@ -3,9 +3,10 @@ import { createFrameController } from '../frame';
 import { installStoreChanges } from '../host/changes';
 import { installTheme } from '../host/theme';
 import { rawQuery, parseParams, parseImageOrigins, readLocalBoot } from '../host/params';
-import { createBrowserStore, projectIdFromFile } from '../storage/browser-store';
+import { projectIdFromFile } from '../storage/browser-store';
 import { createHostStore } from '../storage/host-store';
 import { createLocalStore } from '../storage/local-store';
+import { createStandaloneStore } from '../storage/standalone-store';
 import { createEditorController } from './controller';
 import type { EditorHandle } from './controller';
 import { bindTestHooks } from './hooks';
@@ -95,7 +96,13 @@ export function bootEditor(): EditorBoot {
   const lang = resolveLang(query);
   const params: HostParams = { ...parseParams(query), lang };
   const local = readLocalBoot();
-  const store: DocStore = local ? createLocalStore(local) : params.store === 'host' ? createHostStore(params) : createBrowserStore(params);
+  // Standalone static deployments have no workspace backend: seed the built-in starter deck
+  // instead of failing with "Project not found" when opened without a `file=` project.
+  const store: DocStore = local
+    ? createLocalStore(local)
+    : params.store === 'host'
+      ? createHostStore(params)
+      : createStandaloneStore(params.file, params.name);
   const baseHref = previewBaseHref(params, local, window.location.origin);
   const frame = createFrameController({ store, baseHref, imageOrigins: local ? [] : parseImageOrigins(query, params.store) });
   const controller = createEditorController({ store, frame, params });

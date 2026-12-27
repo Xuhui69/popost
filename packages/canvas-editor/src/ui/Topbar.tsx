@@ -31,6 +31,11 @@ export function Topbar({ controller, snap, onSize, comparing, onCompare, local =
 
   return (
     <header className="topbar">
+      <div className="tb-brand" aria-label="爆款图文工坊 · 专属 AI 排版台">
+        <span className="tb-brand-mark" aria-hidden="true">爆</span>
+        <span className="tb-brand-text">爆款图文工坊 · 专属 AI 排版台</span>
+      </div>
+      <span className="tb-sep" />
       <div className="tb-group">
         <button type="button" id="btn-undo" className="tb-btn" disabled={!snap.canUndo} title={t('topbar.undo')} aria-label={t('topbar.undo')} onClick={controller.undo}>
           <Icon name="undo" />

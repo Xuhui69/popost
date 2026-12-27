@@ -13,5 +13,5 @@ html, body { overflow: hidden !important; scrollbar-width: none; }
 * { -webkit-user-select: text; user-select: text; }
 [contenteditable="true"] { outline: none; cursor: text; }
 img, svg image { -webkit-user-drag: none; user-drag: none; }
-[${HIGHLIGHT_ATTR}] { outline: 2px solid #ff7a1a !important; outline-offset: -2px; }
+[${HIGHLIGHT_ATTR}] { outline: 2px solid #7b4fe0 !important; outline-offset: -2px; }
 `.trim();
