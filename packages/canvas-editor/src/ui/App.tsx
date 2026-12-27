@@ -24,6 +24,7 @@ import { useReferenceImages } from './ReferenceComparison';
 import { Stage } from './Stage';
 import { StatusBar } from './StatusBar';
 import { ToastProvider, useToast } from './toasts';
+import { QuickGuide } from './QuickGuide';
 import { Topbar } from './Topbar';
 import { useSnapshot } from './use-snapshot';
 import { useZoom } from './use-zoom';
@@ -188,6 +189,7 @@ function Shell({ controller, baseHref }: { controller: EditorHandle; baseHref: s
   return (
     <div className="app" onMouseDownCapture={keepFocus}>
       <Topbar local={Boolean(local)} canCompare={Boolean(local) || Boolean(hostProject())} controller={controller} snap={snap} onSize={setResize} comparing={comparing} onCompare={toggleComparison} />
+      <QuickGuide />
       <div id="format-toolbar" className="format-slot" role="toolbar" aria-label={t('toolbar.label')}>
         <FormatToolbar controller={controller} actions={actions} onOpenBlock={() => setPanel('block')} crop={crop} />
       </div>

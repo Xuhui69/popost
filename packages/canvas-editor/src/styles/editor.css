@@ -103,6 +103,16 @@ a.tb-btn.cloud-off:hover { color: var(--pc-text); }
 .format-slot:empty { display: none; }
 .format-slot { flex: none; background: var(--pc-surface); border-bottom: 1px solid var(--pc-border); }
 
+/* ---- quick guide strip ---- */
+.quick-guide { display: flex; align-items: center; gap: 10px; flex: none; min-height: 38px; padding: 5px 14px; background: linear-gradient(90deg,#f4eeff 0%,#faf7ff 65%,#ffffff 100%); border-bottom: 1px solid #e5dbff; border-left: 3px solid #7b4fe0; color: #4b337d; }
+html.dark .quick-guide { background: linear-gradient(90deg,#261b44 0%,#1e1635 100%); border-bottom-color: rgba(165,131,245,0.2); color: #e2d5ff; }
+.qg-badge { flex: none; padding: 2px 8px; border-radius: 999px; background: linear-gradient(135deg,#6b3bd8,#7b4fe0); color: #ffffff; font: 700 11px/1.5 'PingFang SC','Microsoft YaHei',sans-serif; letter-spacing: 0.4px; }
+.qg-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 13px/1.5 'PingFang SC','Microsoft YaHei',sans-serif; }
+.qg-close { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; border: 0; border-radius: 6px; background: transparent; color: #7c6aa3; cursor: pointer; }
+.qg-close:hover { background: rgba(123,79,224,0.12); color: #5b32c6; }
+html.dark .qg-close { color: #b9a6e6; }
+html.dark .qg-close:hover { color: #ffffff; }
+
 /* ---- workspace ---- */
 .workspace { position: relative; display: flex; flex: 1; min-height: 0; min-width: 0; }
 .main { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }

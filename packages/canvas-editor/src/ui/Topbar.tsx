@@ -31,9 +31,9 @@ export function Topbar({ controller, snap, onSize, comparing, onCompare, local =
 
   return (
     <header className="topbar">
-      <div className="tb-brand" aria-label="爆款图文工坊 · 专属 AI 排版台">
-        <span className="tb-brand-mark" aria-hidden="true">爆</span>
-        <span className="tb-brand-text">爆款图文工坊 · 专属 AI 排版台</span>
+      <div className="tb-brand" aria-label="许辉爆款工坊 · Popost 定制版">
+        <span className="tb-brand-mark" aria-hidden="true">许</span>
+        <span className="tb-brand-text">许辉爆款工坊 · Popost 定制版</span>
       </div>
       <span className="tb-sep" />
       <div className="tb-group">

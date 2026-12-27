@@ -82,8 +82,10 @@ export function resolveLang(query: string, languages?: readonly string[]): Lang 
   return langOf(storageGet(LANG_KEY)) ?? langOf(storageGet(LEGACY_LANG_KEY)) ?? browserLang(languages);
 }
 
-export function documentTitle(name: string, dirty: boolean): string {
-  return `${dirty ? '• ' : ''}${name || 'Popost'}`;
+export const BRAND_TITLE = '许辉爆款工坊 · Popost 定制版';
+
+export function documentTitle(name: string, dirty: boolean, branded = false): string {
+  return `${dirty ? '• ' : ''}${branded ? BRAND_TITLE : name || 'Popost'}`;
 }
 
 /**
@@ -111,9 +113,10 @@ export function bootEditor(): EditorBoot {
   const offTheme = installTheme(params);
   const offChanges = params.store === 'host' && !local ? installStoreChanges(projectIdFromFile(params.file), () => void controller.externalChange()) : () => {};
   const offHooks = bindTestHooks(controller, document.body);
+  const standalone = !local && params.store === 'browser' && !params.file;
   const syncTitle = (): void => {
     const s = controller.getSnapshot();
-    const title = documentTitle(s.name, s.saveState !== 'saved');
+    const title = documentTitle(s.name, s.saveState !== 'saved', standalone);
     if (document.title !== title) document.title = title;
   };
   syncTitle();
