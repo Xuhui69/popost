@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popost · 爆款视频复刻工作台（暗黑分镜版）</title>
+<style>
+  :root {
+    --bg: #111318; --panel: #181B22; --card: #1F232D; --border: #2B303D;
+    --accent: #FF6B2C; --purple: #8B5CF6; --text: #F3F4F6; --muted: #9CA3AF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  .topbar {
+    height: 54px; padding: 0 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; flex: none;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { font-weight: 900; font-size: 20px; letter-spacing: -0.5px; color: #fff; }
+  .logo span { color: var(--accent); }
+  .proj { font-size: 13px; color: var(--muted); padding-left: 12px; border-left: 1px solid var(--border); }
+  .top-actions { display: flex; align-items: center; gap: 10px; }
+  .pill { font-size: 12px; padding: 5px 12px; border-radius: 999px; background: rgba(16,185,129,0.14); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.35); }
+  .mode-btn {
+    font-size: 12px; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); cursor: pointer; transition: .15s;
+  }
+  .mode-btn.active { background: var(--purple); border-color: var(--purple); color: #fff; font-weight: 600; }
+  .main { flex: 1; display: flex; min-height: 0; }
+  .rail {
+    width: 60px; background: var(--panel); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; padding-top: 14px; gap: 16px; flex: none;
+  }
+  .rail-item {
+    width: 42px; height: 42px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--muted); gap: 2px;
+  }
+  .rail-item.active { background: rgba(255,107,44,0.16); color: var(--accent); font-weight: 600; }
+  .sidebar {
+    width: 300px; background: var(--panel); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; padding: 14px; flex: none; overflow-y: auto;
+  }
+  .side-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .side-hd h2 { font-size: 14px; font-weight: 700; }
+  .side-hd span { font-size: 12px; color: var(--muted); }
+  .shot {
+    display: flex; gap: 10px; padding: 8px; border-radius: 10px; background: var(--card);
+    border: 1.5px solid transparent; margin-bottom: 10px; cursor: pointer; transition: .15s;
+  }
+  .shot:hover { border-color: #3E4556; }
+  .shot.active { border-color: var(--accent); background: rgba(255,107,44,0.1); }
+  .shot img { width: 52px; height: 68px; object-fit: cover; border-radius: 6px; flex: none; }
+  .shot-info { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+  .shot-title { font-size: 13px; font-weight: 700; color: #fff; }
+  .shot-meta { font-size: 11px; color: var(--muted); }
+  .shot-cap { font-size: 11px; color: #C4B5FD; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stage-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .stage {
+    flex: 1; background: #0B0D12; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 16px; position: relative; min-height: 0;
+  }
+  .stage-meta { position: absolute; top: 12px; left: 18px; font-size: 12px; color: var(--muted); }
+  video {
+    max-height: 100%; max-width: 100%; border-radius: 10px;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.65); background: #000;
+  }
+  .controls {
+    height: 48px; padding: 0 20px; background: var(--panel); border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 14px; flex: none;
+  }
+  .play-btn {
+    padding: 6px 14px; border-radius: 8px; border: none; background: var(--accent); color: #fff;
+    font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .scrubber { flex: 1; accent-color: var(--accent); cursor: pointer; }
+  .time { font-variant-numeric: tabular-nums; font-size: 12px; color: var(--muted); min-width: 90px; text-align: right; }
+  .timeline {
+    height: 158px; background: var(--panel); border-top: 1px solid var(--border);
+    padding: 12px 18px; display: flex; flex-direction: column; gap: 10px; flex: none;
+  }
+  .tl-row { display: flex; align-items: center; gap: 12px; }
+  .tl-label { width: 44px; font-size: 12px; color: var(--muted); flex: none; }
+  .tl-track { flex: 1; height: 54px; background: #12151C; border: 1px solid var(--border); border-radius: 8px; display: flex; overflow: hidden; padding: 3px; gap: 3px; }
+  .tl-seg {
+    height: 100%; border-radius: 5px; background: #262B38; border: 1px solid #383F52;
+    display: flex; align-items: center; gap: 6px; padding: 0 8px; overflow: hidden; cursor: pointer; font-size: 11px; color: #E5E7EB;
+  }
+  .tl-seg.active { border-color: var(--accent); background: rgba(255,107,44,0.22); }
+  .tl-seg img { height: 38px; width: 28px; object-fit: cover; border-radius: 3px; flex: none; }
+  .tl-audio { flex: 1; height: 36px; background: #12151C; border: 1px solid var(--border); border-radius: 8px; padding: 4px; display: flex; align-items: center; }
+  .wave {
+    width: 100%; height: 100%; border-radius: 5px;
+    background: repeating-linear-gradient(90deg, rgba(16,185,129,0.55) 0 3px, rgba(16,185,129,0.18) 3px 6px, rgba(16,185,129,0.75) 6px 8px, rgba(16,185,129,0.25) 8px 11px);
+    display: flex; align-items: center; padding-left: 10px; font-size: 11px; color: #D1FAE5;
+  }
+  @media (max-width: 820px) {
+    body { height: auto; overflow: auto; }
+    .main { flex-direction: column; }
+    .rail { display: none; }
+    .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); max-height: 280px; }
+    .stage { min-height: 420px; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">popost<span>.</span></div>
+      <div class="proj">爆款视频 1:1 复刻工作台 · GitHub Pages 静态托管演示</div>
+    </div>
+    <div class="top-actions">
+      <span class="pill">● 公网在线 · 0 元部署</span>
+      <button id="btnCompare" class="mode-btn active" onclick="switchMode('compare')">4:3 并排对比版</button>
+      <button id="btnRemake" class="mode-btn" onclick="switchMode('remake')">9:16 独立成片</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <aside class="rail">
+      <div class="rail-item active"><span>🎬</span><span>镜头</span></div>
+      <div class="rail-item"><span>🧩</span><span>元素</span></div>
+      <div class="rail-item"><span>T</span><span>字幕</span></div>
+      <div class="rail-item"><span>&lt;/&gt;</span><span>代码</span></div>
+    </aside>
+
+    <aside class="sidebar">
+      <div class="side-hd"><h2>分镜列表（点选跳转）</h2><span>6 个镜头 · 10.85s</span></div>
+      <div id="shotList"></div>
+    </aside>
+
+    <section class="stage-wrap">
+      <div class="stage">
+        <div class="stage-meta" id="stageMeta">成片预览 · 4:3 并排逐帧对比（左原片 / 右复刻）· 29.97 fps</div>
+        <video id="player" src="media/compare.mp4" playsinline controls preload="metadata"></video>
+      </div>
+      <div class="controls">
+        <button class="play-btn" id="playBtn" onclick="togglePlay()">▶ 播放预览</button>
+        <input type="range" id="scrubber" class="scrubber" min="0" max="10.85" step="0.03" value="0">
+        <div class="time" id="timeLbl">00.00s / 10.85s</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-row">
+          <div class="tl-label">镜头轨</div>
+          <div class="tl-track" id="tlTrack"></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-label">原声轨</div>
+          <div class="tl-audio"><div class="wave">同步原声驱动口型 · 29.97 fps 逐帧对齐（00.00s – 10.85s）</div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+<script>
+const SHOTS = [
+  { num: '01', title: '走路直播灯',   start: 0.00, dur: 2.35, cap: '你能发现这个画面哪些是AI做的吗？' },
+  { num: '02', title: '爆积木猫跳',   start: 2.35, dur: 0.90, cap: '这个（器材箱爆散成积木+猫跳）' },
+  { num: '03', title: '悬浮拉杆箱',   start: 3.25, dur: 0.75, cap: '这个（木箱变悬浮拉杆箱）' },
+  { num: '04', title: '蓝光贴脸特写', start: 4.00, dur: 1.55, cap: '包括我和我的声音' },
+  { num: '05', title: '灰布落屏转场', start: 5.55, dur: 1.00, cap: '都是假的' },
+  { num: '06', title: '洞洞板口播',   start: 6.55, dur: 4.30, cap: '现在的AI能力变得越来越强，始终是创作者' },
+];
+const total = 10.85;
+const player = document.getElementById('player');
+const scrubber = document.getElementById('scrubber');
+const timeLbl = document.getElementById('timeLbl');
+const playBtn = document.getElementById('playBtn');
+const shotList = document.getElementById('shotList');
+const tlTrack = document.getElementById('tlTrack');
+
+SHOTS.forEach((s, idx) => {
+  const el = document.createElement('div');
+  el.className = 'shot' + (idx === 0 ? ' active' : '');
+  el.innerHTML = `<img src="media/shot_${s.num}.jpg" alt="${s.title}"><div class="shot-info"><div class="shot-title">${s.num} ${s.title}</div><div class="shot-meta">视频 · ${s.dur.toFixed(2)}s</div><div class="shot-cap">${s.cap}</div></div>`;
+  el.onclick = () => jumpTo(s.start);
+  shotList.appendChild(el);
+
+  const seg = document.createElement('div');
+  seg.className = 'tl-seg' + (idx === 0 ? ' active' : '');
+  seg.style.flex = String(s.dur);
+  seg.innerHTML = `<img src="media/shot_${s.num}.jpg"><span>${s.num} ${s.title}</span>`;
+  seg.onclick = () => jumpTo(s.start);
+  tlTrack.appendChild(seg);
+});
+
+function jumpTo(t) {
+  player.currentTime = t;
+  player.play().catch(() => {});
+  syncUI();
+}
+function togglePlay() {
+  if (player.paused) player.play(); else player.pause();
+}
+function switchMode(mode) {
+  const curT = player.currentTime || 0;
+  const wasPlaying = !player.paused;
+  player.src = mode === 'compare' ? 'media/compare.mp4' : 'media/remake.mp4';
+  document.getElementById('btnCompare').classList.toggle('active', mode === 'compare');
+  document.getElementById('btnRemake').classList.toggle('active', mode === 'remake');
+  document.getElementById('stageMeta').textContent = mode === 'compare'
+    ? '成片预览 · 4:3 并排逐帧对比（左原片 / 右复刻）· 29.97 fps'
+    : '成片预览 · 9:16 独立复刻成片（720×1280 带字幕）· 29.97 fps';
+  player.onloadedmetadata = () => { player.currentTime = Math.min(curT, total); if (wasPlaying) player.play(); };
+}
+function syncUI() {
+  const t = player.currentTime || 0;
+  scrubber.value = t;
+  timeLbl.textContent = `${t.toFixed(2).padStart(5, '0')}s / ${total.toFixed(2)}s`;
+  playBtn.textContent = player.paused ? '▶ 播放预览' : '⏸ 暂停';
+  let activeIdx = 0;
+  for (let i = 0; i < SHOTS.length; i++) if (t >= SHOTS[i].start - 0.05) activeIdx = i;
+  [...shotList.children].forEach((c, i) => c.classList.toggle('active', i === activeIdx));
+  [...tlTrack.children].forEach((c, i) => c.classList.toggle('active', i === activeIdx));
+}
+player.addEventListener('timeupdate', syncUI);
+player.addEventListener('play', syncUI);
+player.addEventListener('pause', syncUI);
+scrubber.addEventListener('input', () => { player.currentTime = parseFloat(scrubber.value); syncUI(); });
+</script>
+</body></html>
