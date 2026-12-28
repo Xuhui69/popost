@@ -1,16 +1,16 @@
-## 接入自定义 Muse2API 视频通道
+## 接入自定义视频模型 API 通道
 
-如果本机已运行 Muse2API 视频网关（OpenAI 兼容接口，默认 `http://127.0.0.1:18610`），可通过仓库自带的轻量适配器 `scripts/muse2api-gen.mjs` 把 `POPOST_GEN_CMD` 指向本地 `muse-video-2.0`，复刻视频片段时不消耗 Popost 官方云端积分，也不需要任何外部依赖。
+如果你有自己的 OpenAI 兼容视频模型 API 网关，可通过仓库自带的轻量适配器脚本把 `POPOST_GEN_CMD` 指向自有视频模型接口，无需任何外部依赖。
 
-**1. 配置环境变量**（密钥只放在自己的 shell 环境里，不要写进仓库或提交）：
+**1. 配置环境变量**（密钥只放在自己的 shell 环境里，绝不写进仓库或提交）：
 
 ```bash
-export MUSE2API_BASE="http://127.0.0.1:18610"   # 可省略，默认即此地址
-export MUSE2API_KEY="你的网关密钥"               # 网关需要鉴权时设置，仅以 Bearer 方式发送
+export VIDEO_API_BASE="https://你的接口地址"
+export VIDEO_API_KEY="你的密钥"
 export POPOST_GEN_CMD="node /绝对路径/popost/scripts/muse2api-gen.mjs"
 ```
 
-密钥仅从 `MUSE2API_KEY` 读取；适配器不会打印、保存或回传密钥。可选环境变量 `MUSE2API_POLL_MS`（轮询间隔，默认 5000 毫秒）与 `MUSE2API_TIMEOUT_MS`（等待上限，默认 30 分钟）。
+密钥仅从环境变量读取；适配器不会打印、保存或回传密钥。
 
 **2. 适配器命令格式**（遵循 `skills/popost/references/own-services.md` 的 `POPOST_GEN_CMD` 协议）：
 
